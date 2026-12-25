@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Basis Şövalyesi</title>
+<meta name="description" content="A pixel art RPG that teaches real SAP Basis knowledge. In development, in Turkish, built with Godot and C#.">
+<meta property="og:title" content="Basis Şövalyesi">
+<meta property="og:description" content="A pixel art RPG that teaches real SAP Basis knowledge.">
+<meta property="og:image" content="https://kmlglsvn-t4ke.github.io/basis-sovalyesi/media/kapak.jpg">
+<meta property="og:url" content="https://kmlglsvn-t4ke.github.io/basis-sovalyesi/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;1,400&family=Almendra:wght@400;700&family=Pirata+One&display=swap">
+<style>
+:root{color-scheme:light;--night:#0a1a22;--paper:#efdfb8;--leaf:#e4cf9d;--ink:#33221a;--red:#94241d;--gold:#ffd88a;--line:#c3a56c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.55 Alegreya,Georgia,serif;overflow-x:clip}
+img,video{display:block;width:100%;height:auto;image-rendering:pixelated}
+h1,h2,h3,p,ol,ul,figure{margin:0}
+h2{font:400 clamp(34px,5vw,50px)/1.05 "Pirata One",Almendra,serif;color:var(--red);text-wrap:balance}
+h3{font:400 25px/1.15 "Pirata One",Almendra,serif}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.in{width:min(1200px,100% - 40px);margin-inline:auto}
+section{padding-block:clamp(48px,7vw,88px)}
+.lead{max-width:62ch;margin-top:14px}
+
+.top{position:relative;background:var(--night);color:#fff3d6;min-height:min(86vh,760px);display:flex;align-items:flex-end;isolation:isolate}
+.top>img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:var(--pos,50% 45%);z-index:-2}
+.top::after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,#07141bd9 62%,#07141b);z-index:-1}
+.top .in{padding-block:90px 44px}
+h1{font:700 clamp(50px,9vw,98px)/.95 Almendra,Georgia,serif;color:var(--gold);text-shadow:0 3px 0 #5c2415,0 6px 24px #0009}
+.top p{font-size:clamp(19px,2.2vw,23px);line-height:1.4;max-width:36em;margin-top:16px;text-shadow:0 1px 6px #000}
+.btn{display:inline-flex;align-items:center;min-height:48px;margin-top:24px;padding:8px 24px;background:var(--red);color:#fff3d6;border:2px solid #d9a75a;border-radius:4px;font:400 23px/1 "Pirata One",serif;text-decoration:none}
+.btn:hover{background:#ad2e25}
+
+.film{background:var(--night);color:#fff3d6;padding-top:0}
+.film video{border:2px solid #7c5a30;background:#000;aspect-ratio:1200/672}
+.film p{margin-top:12px;color:#cdbf9f}
+
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);align-items:center}
+.quiz{background:#10222b;color:#fff3d6;padding:clamp(18px,3vw,30px);border:2px solid #7c5a30}
+.quiz h3{color:var(--gold)}
+.quiz>p{margin:8px 0 14px}
+.quiz button{display:flex;gap:12px;width:100%;min-height:48px;padding:10px 12px;margin-top:8px;text-align:left;font:17px/1.35 Alegreya,Georgia,serif;color:inherit;background:#1a313c;border:1px solid #3b5661;border-radius:3px;cursor:pointer}
+.quiz button:hover{border-color:var(--gold)}
+.quiz :focus-visible{outline-color:var(--gold)}
+.quiz button b{color:var(--gold)}
+.quiz .yes{background:#23502f;border-color:#8fd08f}
+.quiz .no{background:#5a231f;border-color:#e29a8d}
+#say{min-height:5.2em;margin:16px 0 0}
+
+.when{background:var(--leaf)}
+.steps{list-style:none;padding:0;margin-top:34px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:4px solid var(--red)}
+.steps li{padding:12px 12px 0 0}
+.steps strong{display:block;font:400 clamp(44px,7vw,84px)/1 "Pirata One",serif;color:var(--red)}
+
+.places{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px 20px;margin-top:32px}
+.places figure{grid-column:span 2}
+.places figure.big{grid-column:span 3}
+.places img{border:2px solid #6b4a2b;aspect-ratio:1200/672;object-fit:cover}
+figcaption{padding-top:8px;line-height:1.4}
+figcaption b{display:block;font:400 23px/1.2 "Pirata One",serif;color:var(--red)}
+
+.made{background:var(--night);color:#e9dcbd}
+.made h2{color:var(--gold)}
+.made .two{align-items:start}
+.made ul{padding-left:1.1em}
+.made li+li{margin-top:8px}
+.small{font-size:16px;color:#bfb395;margin-top:36px;padding-top:18px;border-top:1px solid #35505c}
+@media(max-width:760px){
+ .two{grid-template-columns:minmax(0,1fr)}
+ .places figure,.places figure.big{grid-column:span 6}
+ .steps li{padding-right:6px;font-size:16px;line-height:1.3}
+ .top{min-height:min(78vh,640px);--pos:58% 40%}
+}
+</style>
+</head>
+<body>
+<header class="top">
+ <img src="media/kapak.jpg" width="1200" height="672" alt="The village square at night in winter, with a decorated New Year tree">
+ <div class="in">
+  <h1>Basis Şövalyesi</h1>
+  <p>“Basis Knight” is a pixel art RPG that teaches real SAP Basis knowledge. You solve the villagers’ problems and rise from apprentice to head knight.</p>
+  <a class="btn" href="#film">Watch it in motion</a>
+ </div>
+</header>
+<main>
+<section class="film" id="film"><div class="in">
+ <video id="vid" controls playsinline preload="metadata" poster="media/video-kapak.jpg" src="media/basis-sovalyesi.mp4"></video>
+ <p>Recorded in the current build, with the game’s own music. The game is in Turkish.</p>
+</div></section>
+
+<section><div class="in two">
+ <div>
+  <h2>Every quest is a system problem in disguise</h2>
+  <p class="lead">The mill’s gears are stuck, the guest list is written in two formats, a clerk still gets in through the back door. Under each story is a real Basis case: work processes, gateway security files, table authorisations.</p>
+  <p class="lead">After you answer, the game drops the disguise and explains what happens in the actual system. There are 21 quests so far.</p>
+ </div>
+ <div class="quiz">
+  <h3>The Mill’s Gears</h3>
+  <p>In the back room a master enters the day’s accounts into the ledger in one go. What does an update work process do?</p>
+  <div id="opts"></div>
+  <p id="say" role="status">A question from the first quest, translated. Pick an answer.</p>
+ </div>
+</div></section>
+
+<section class="when"><div class="in">
+ <h2>Questions come back before you forget them</h2>
+ <p class="lead">Each quest you solve returns after a longer gap. Miss one and it comes back sooner.</p>
+ <ol class="steps">
+  <li><strong>1</strong>day</li><li><strong>3</strong>days</li><li><strong>7</strong>days</li><li><strong>21</strong>days</li><li><strong>60</strong>days</li>
+ </ol>
+</div></section>
+
+<section><div class="in">
+ <h2>A world that keeps its own hours</h2>
+ <p class="lead">Day turns to night, seasons change, and villagers head home when it rains.</p>
+ <div class="places" id="places"></div>
+</div></section>
+
+<section class="made"><div class="in">
+ <div class="two">
+  <div>
+   <h2>Still being built</h2>
+   <p class="lead">Basis Şövalyesi is a personal project by <a href="https://github.com/kmlglsvn-t4ke">t4ke</a>. The source is private and there is no public download yet.</p>
+  </div>
+  <ul>
+   <li>Built with Godot 4.5 and C#</li>
+   <li>3D world with 2D pixel characters</li>
+   <li>Real-time sword fights, with boss monsters</li>
+   <li>Original music</li>
+   <li>Keyboard and gamepad</li>
+  </ul>
+ </div>
+ <p class="small">Hero and villager sprites are based on character packs by Szadi art. Animal sounds are CC0 recordings from Freesound. This is an independent project, not affiliated with or endorsed by SAP. SAP is a trademark of SAP SE.</p>
+</div></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const opts=[
+ ['Writes a transaction’s changes to the database asynchronously, all together','Right. The dialog step hands its changes over, and the update work process writes them to the database as one unit, so the user doesn’t have to wait.'],
+ ['Processes data entered on screen and answers the user','That is the dialog work process.'],
+ ['Runs scheduled jobs in the background','That is the background work process.'],
+ ['Queues output on its way to the printer','That is the spool work process.']];
+$('opts').innerHTML=opts.map((o,i)=>`<button type="button" id="o${i}"><b>${i+1}</b><span>${o[0]}</span></button>`).join('');
+opts.forEach((o,i)=>$('o'+i).addEventListener('click',()=>{
+ opts.forEach((_,k)=>$('o'+k).className='');
+ $('o'+i).className=i?'no':'yes';
+ $('say').textContent=o[1]+(i?' Try another.':'');
+}));
+const places=[
+ ['orman','Dark Forest','Home of the Root Warden and its saplings.',1],
+ ['kale','Castle forecourt','Guards at the gate, and lanterns lit after dark.',1],
+ ['magara','Glowing Cave','An underground lake lit by crystals.'],
+ ['koridor','Cold Corridor','Frozen guards, and braziers to relight.'],
+ ['hazine','Treasure room','Behind a door with two keys.'],
+ ['gol','Grove Lake','Fishing from the jetty, or from a rowing boat.'],
+ ['senlik','Village festival','Music, games and dancing round the fire.'],
+ ['defter','The notebook','Quests, map, creatures and progress.']];
+$('places').innerHTML=places.map(p=>`<figure${p[3]?' class="big"':''}><img loading="lazy" width="1200" height="672" src="media/${p[0]}.jpg" alt="${p[1]}: ${p[2]}"><figcaption><b>${p[1]}</b>${p[2]}</figcaption></figure>`).join('');
+}
+</script>
+</body>
+</html>
